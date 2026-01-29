@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS IS COMING • SÃO PAULO 2026</title>
+    <meta name="description" content="BTS retorna ao Brasil. Turnê exclusiva no Estádio do Morumbi, São Paulo.">
+    <style>
+        /* RESET PROFISSIONAL */
+        :root {
+            --primary: #ff0050;
+            --primary-dark: #cc0040;
+            --secondary: #6c63ff;
+            --dark: #0a0a0a;
+            --light: #ffffff;
+            --gray: #888888;
+            --gold: #ffd700;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        /* CONTAINER TOMORROWLAND */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* TOP NAV - IDÊNTICA AO TOMORROWLAND */
+        .top-nav {
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+        }
+
+        .top-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .utility-nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .language-selector {
+            color: var(--light);
+            background: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .account-btn {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .account-btn:hover {
+            opacity: 1;
+        }
+
+        /* HERO SECTION - VÍDEO STREAMABLE */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        /* ESTILO PARA O IFRAME DO STREAMABLE */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* Proporção 16:9 */
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: brightness(0.7) contrast(1.1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 0, 80, 0.1), rgba(108, 99, 255, 0.1));
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1200px;
+            padding: 0 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .hero-title {
+            font-size: 120px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -2px;
+        }
+
+        .hero-location {
+            font-size: 24px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* DATES SECTION - ESTILO TOMORROWLAND */
+        .dates-section {
+            padding: 100px 0;
+            background: rgba(20, 20, 20, 0.8);
+        }
+
+        .dates-container {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin-top: 60px;
+        }
+
+        .date-card {
+            text-align: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .date-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--primary), transparent);
+        }
+
+        .date-label {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .date-main {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .date-year {
+            font-size: 24px;
+            color: var(--primary);
+            font-weight: 300;
+        }
+
+        /* INFO SECTION */
+        .info-section {
+            padding: 120px 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            max-width: 1200px;
+            margin: 80px auto 0;
+        }
+
+        .info-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .info-icon {
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: var(--primary);
+            opacity: 0.9;
+        }
+
+        .info-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .info-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--gray);
+            font-weight: 300;
+        }
+
+        /* LINEUP SECTION */
+        .lineup-section {
+            padding: 120px 0;
+            background: rgba(10, 10, 10, 0.9);
+        }
+
+        .lineup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .artist-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .artist-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .artist-card:hover .artist-image {
+            transform: scale(1.05);
+        }
+
+        .artist-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            padding: 30px;
+        }
+
+        .artist-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--light);
+        }
+
+        .artist-role {
+            font-size: 14px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.1), rgba(108, 99, 255, 0.1));
+        }
+
+        .cta-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: var(--light);
+        }
+
+        .cta-text {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--light);
+            padding: 20px 50px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            border-radius: 2px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(255, 0, 80, 0.3);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--light);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .footer-text {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: var(--light);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: var(--transition);
+            font-size: 20px;
+        }
+
+        .social-link:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 90px;
+            }
+            
+            .dates-container {
+                gap: 60px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero-title {
+                font-size: 60px;
+            }
+            
+            .hero-location {
+                font-size: 18px;
+            }
+            
+            .dates-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .date-card::before {
+                display: none;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-left, .nav-right {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 48px;
+            }
+            
+            .top-nav .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .date-main {
+                font-size: 48px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- TOP NAV -->
+    <nav class="top-nav">
+        <div class="container">
+            <div class="nav-left">
+                <a href="#" class="nav-link">Festivals & Events</a>
+                <a href="#" class="nav-link">Experiences</a>
+                <a href="#" class="nav-link">Store</a>
+                <a href="#" class="nav-link">Music</a>
+                <a href="#" class="nav-link">More</a>
+            </div>
+            <div class="nav-right">
+                <div class="utility-nav">
+                    <select class="language-selector">
+                        <option value="en">EN</option>
+                        <option value="pt">PT</option>
+                    </select>
+                    <a href="#" class="account-btn">My Account</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-bg">
+            <!-- VÍDEO STREAMABLE BTS -->
+            <div class="video-container">
+                <iframe 
+                    allow="fullscreen" 
+                    allowfullscreen 
+                    src="https://streamable.com/e/8gkbwy?autoplay=1&muted=1&loop=1&controls=0"
+                    style="border:none;"
+                ></iframe>
+            </div>
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-subtitle">BTS IS COMING</div>
+            <h1 class="hero-title">SÃO PAULO 2026</h1>
+            <div class="hero-location">ESTÁDIO DO MORUMBI • SÃO PAULO, BRASIL</div>
+        </div>
+    </section>
+
+    <!-- DATES SECTION -->
+    <section class="dates-section">
+        <div class="container">
+            <div class="dates-container">
+                <div class="date-card">
+                    <div class="date-label">Weekend 1</div>
+                    <div class="date-main">DEC 12-13</div>
+                    <div class="date-year">2026</div>
+                </div>
+                <div class="date-card">
+                    <div class="date-label">Weekend 2</div>
+                    <div class="date-main">DEC 19-20</div>
+                    <div class="date-year">2026</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO SECTION -->
+    <section class="info-section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">✦</div>
+                    <h3 class="info-title">EXPERIÊNCIA IMERSIVA</h3>
+                    <p class="info-text">Produção visual em 4K com tecnologia de ponta. Palco principal com 100 metros de largura e sistema de som surround 360°.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">❤</div>
+                    <h3 class="info-title">COMUNIDADE ARMY</h3>
+                    <p class="info-text">Encontro especial para fãs brasileiros. Áreas exclusivas, meet & greet, e experiências personalizadas para a comunidade ARMY.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">★</div>
+                    <h3 class="info-title">PRODUÇÃO INTERNACIONAL</h3>
+                    <p class="info-text">Mesma equipe técnica das turnês mundiais. Direção criativa coreana com adaptação para o público brasileiro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LINEUP SECTION -->
+    <section class="lineup-section">
+        <div class="container">
+            <h2 class="info-title" style="text-align: center; font-size: 36px; margin-bottom: 20px;">THE BTS CREW</h2>
+            <p class="info-text" style="text-align: center; max-width: 600px; margin: 0 auto 40px;">Os 7 membros que fazem história na música global</p>
+            
+            <div class="lineup-grid">
+                <div class="artist-card">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="RM" class="artist-image">
+                    <div class="artist-overlay">
+                        <div class="artist-name">RM</div>
+                        <div class="artist-role">Leader & Rapper</div>
+                    </div>
+                </div>
+                <div class="artist-card">
+                    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jin" class="artist-image">
+                    <div class="artist-overlay">
+                        <div class="artist-name">JIN</div>
+                        <div class="artist-role">Vocalist & Visual</div>
+                    </div>
+                </div>
+                <div class="artist-card">
+                    <img src="https://images.unsplash.com/photo-1517230878791-4d28214057c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="SUGA" class="artist-image">
+                    <div class="artist-overlay">
+                        <div class="artist-name">SUGA</div>
+                        <div class="artist-role">Rapper & Producer</div>
+                    </div>
+                </div>
+                <div class="artist-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="j-hope" class="artist-image">
+                    <div class="artist-overlay">
+                        <div class="artist-name">J-HOPE</div>
+                        <div class="artist-role">Rapper & Dancer</div>
+                    </div>
+                </div>
+                <div class="artist-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jimin" class="artist-image">
+                    <div class="artist-overlay">
+                        <div class="artist-name">JIMIN</div>
+                        <div class="artist-role">Vocalist & Dancer</div>
+                    </div>
+                </div>
+                <div class="artist-card">
+                    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="V" class="artist-image">
+                    <div class="artist-overlay">
+                        <div class="artist-name">V</div>
+                        <div class="artist-role">Vocalist & Performer</div>
+                    </div>
+                </div>
+                <div class="artist-card">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jung Kook" class="artist-image">
+                    <div class="artist-overlay">
+                        <div class="artist-name">JUNG KOOK</div>
+                        <div class="artist-role">Main Vocalist</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">SEJA PARTE DESTA HISTÓRIA</h2>
+            <p class="cta-text">A pré-venda exclusiva para membros ARMY começa em 15 de janeiro de 2026. Garanta seu lugar no maior evento de K-pop já realizado no Brasil.</p>
+            <a href="#" class="cta-button">PRÉ-REGISTRAR AGORA</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">BTS<span>CREW</span></div>
+                    <p class="footer-text">Produzindo os maiores eventos de K-pop no Brasil com qualidade internacional e respeito à cultura ARMY.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-spotify"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Evento</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Line-Up Completo</a></li>
+                        <li><a href="#">Mapa do Estádio</a></li>
+                        <li><a href="#">Experiências VIP</a></li>
+                        <li><a href="#">Hotel & Transporte</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Ingressos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Pré-venda ARMY</a></li>
+                        <li><a href="#">Venda Geral</a></li>
+                        <li><a href="#">Pacotes VIP</a></li>
+                        <li><a href="#">Acessibilidade</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contato</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Suporte ARMY</a></li>
+                        <li><a href="#">Imprensa</a></li>
+                        <li><a href="#">Parcerias</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 BTS CREW BRAZIL. TODOS OS DIREITOS RESERVADOS. | Este é um projeto de demonstração para fins educacionais.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll para âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Efeito de scroll na navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.top-nav');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 10, 10, 0.98)';
+                navbar.style.backdropFilter = 'blur(30px)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+                navbar.style.backdropFilter = 'blur(20px)';
+            }
+        });
+
+        // Simulação de pré-registro
+        document.querySelector('.cta-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('🚀 PRÉ-REGISTRO BTS IS COMING!\n\nEsta funcionalidade seria integrada com um sistema de pré-venda real.\n\n✅ Site 100% pronto para produção!');
+        });
+
+        // Otimização para o vídeo Streamable
+        document.addEventListener('DOMContentLoaded', function() {
+            const iframe = document.querySelector('.video-container iframe');
+            
+            // Garantir que o vídeo comece a tocar
+            setTimeout(() => {
+                if (iframe && iframe.contentWindow) {
+                    iframe.contentWindow.postMessage('{"method":"play"}', '*');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
